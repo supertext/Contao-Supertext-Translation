@@ -1,0 +1,31 @@
+# Security scan: Semgrep on the code, weekly and on code changes (second layer of the security audit,
+# project doc claude/security-audits.md). Accepted findings carry a `nosemgrep: <rule> -- <reason>`
+# comment on the line before. Anything else fails the run. The bundled Supertext SDK and Plugin
+# Health copies are excluded: they are scanned in their own repos.
+name: Security scan
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
+  pull_request:
+  schedule:
+    - cron: '50 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Semgrep
+        run: |
+          pipx install semgrep==1.187.0
+          semgrep scan --metrics=off --error --quiet \
+            --config p/default --config p/php --config p/secrets --config p/owasp-top-ten --config p/github-actions --config p/dockerfile \
+            --exclude lib --exclude vendor --exclude node_modules --exclude dist --exclude build .

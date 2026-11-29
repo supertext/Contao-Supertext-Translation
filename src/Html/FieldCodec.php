@@ -190,6 +190,7 @@ final class FieldCodec
         }
 
         // Never instantiate objects from database content.
+        // nosemgrep: unserialize-use -- allowed_classes false: plain arrays only, never objects
         $data = @unserialize($raw, ['allowed_classes' => false]);
 
         return false === $data ? null : $data;

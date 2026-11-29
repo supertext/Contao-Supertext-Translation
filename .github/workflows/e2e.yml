@@ -83,6 +83,7 @@ jobs:
         run: |
           for v in DEMO_ADMIN_PASSWORD DEMO_EDITOR_PASSWORD APP_SECRET; do
             value="$(openssl rand -hex 16)"
+            # nosemgrep: unsafe-add-mask-workflow-command -- a random value made for this run only, masked so it stays out of the log
             echo "::add-mask::$value"
             echo "$v=$value" >> "$GITHUB_ENV"
           done

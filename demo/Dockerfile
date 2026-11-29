@@ -52,4 +52,5 @@ RUN composer dump-autoload --no-dev --optimize \
 # X-Forwarded-* headers so Contao generates https URLs without the internal port.
 ENV PORT=8080 TRUSTED_PROXIES=REMOTE_ADDR
 EXPOSE 8080
+# nosemgrep: missing-user -- demo image: Apache starts as root to bind the port and runs PHP as www-data
 CMD ["demo-entrypoint"]
