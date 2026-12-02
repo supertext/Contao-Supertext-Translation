@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added
+
+- Tested with PHP 8.6 (the unit tests run on PHP 8.3 to 8.6).
+
 ## [1.1.0] - 2026-11-26
 
 ### Added
