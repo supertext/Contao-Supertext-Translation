@@ -105,11 +105,11 @@ Then run the unit tests and PHPStan (which analyses `src/` only), and note the u
 
 ### Supertext Plugin Health (`lib/supertext-plugin-health`)
 
-[Supertext Plugin Health](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health) (`plugin-health/php`, lives in the Commando Center repository) sends the version reports to the Supertext Commando Center, reports the result of the SDK's API key check and builds the answer of the ping endpoint (see *Commando Center* below). It has no dependencies and doesn't need the SDK: `Reporting\Reporting` passes it the SDK's key check (`CallableKeyChecker`) and `Supertext::SDK_VERSION`. The bundle ships its own copy in `lib/supertext-plugin-health/src` with the namespace changed from `Supertext\PluginHealth` to `Supertext\ContaoTranslation\PluginHealth`, autoloaded through `composer.json` like the SDK copy. `COMMIT` names the commit, `VERSION` its version (0.1.0). Never edit the copy: fix it in Commando-Center-Supertext-Translation/plugin-health, then copy it again:
+[Supertext Plugin Health](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health) (`plugin-health/php`, lives in the Commando Center repository) sends the version reports to the Supertext Commando Center, reports the result of the SDK's API key check and builds the answer of the ping endpoint (see *Commando Center* below). It has no dependencies and doesn't need the SDK: `Reporting\Reporting` passes it the SDK's key check (`CallableKeyChecker`) and `Supertext::SDK_VERSION`. The bundle ships its own copy in `lib/supertext-plugin-health/src` with the namespace changed from `Supertext\PluginHealth` to `Supertext\ContaoTranslation\PluginHealth`, autoloaded through `composer.json` like the SDK copy. `COMMIT` names the commit, `VERSION` its version (0.1.0). Never edit the copy: fix it in PluginHealth-Supertext-Translation/plugin-health, then copy it again:
 
 ```bash
 scripts/vendor-plugin-health.sh plugin-health-v0.1.0   # a release tag (default: main)
-PLUGIN_HEALTH_DIR=../Commando-Center-Supertext-Translation scripts/vendor-plugin-health.sh   # a local clone as it is
+PLUGIN_HEALTH_DIR=../PluginHealth-Supertext-Translation scripts/vendor-plugin-health.sh   # a local clone as it is
 ```
 
 Then run the unit tests and PHPStan, and note the update in `CHANGELOG.md`.
@@ -160,7 +160,7 @@ The translate screen shows the code per language (when it differs from the root'
 
 ### Commando Center: version reports, key check, ping
 
-Protocol: [Commando-Center-Supertext-Translation](https://github.com/Supertext/Commando-Center-Supertext-Translation) → `docs/DEVELOPER.md` → *Report protocol*; Supertext Plugin Health's `InstallationReporter` implements it (with the SDK's `checkApiKey()` as key checker, run against the configured API through Contao's HTTP client), `Reporting\Reporting` only supplies what Contao knows:
+Protocol: [PluginHealth-Supertext-Translation](https://github.com/Supertext/PluginHealth-Supertext-Translation) → `docs/DEVELOPER.md` → *Report protocol*; Supertext Plugin Health's `InstallationReporter` implements it (with the SDK's `checkApiKey()` as key checker, run against the configured API through Contao's HTTP client), `Reporting\Reporting` only supplies what Contao knows:
 
 - **Setting:** `version_reports` (bundle configuration, default `true`), combined by Plugin Health's `reportsEnabled()` with `SUPERTEXT_VERSION_REPORTS` (read with `%env(default::…)%`, so `.env.local` works too; a recognised value wins). Off: no reports, ping 404, the key check still runs. `SUPERTEXT_REPORT_URL` sends reports elsewhere (tests, the docs stand-in).
 - **Send configuration to Supertext:** the button in the translate screen's admin box posts `action=send_configuration` (administrators only, else 403). `Reporting::sendConfiguration()` sends one `extensions` report now (Plugin Health's `sendExtensions()`, also within the back-off hour) with `installedExtensions()` (Composer packages of the types `contao-bundle`, `contao-module`, `contao-theme`, from `InstalledVersions`; `active` is always true) and the language mapping (`languages`: each root's `language` with `Languages::targetOrNull()`, from `TranslateController::languageMapping()`). Nothing with version reports off. Needs Plugin Health ≥ 0.4 (bundled: 0.4.0).

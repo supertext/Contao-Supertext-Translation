@@ -23,7 +23,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
  * Version reports to the Supertext Commando Center, the automatic API key check and the
- * callback ping (Commando-Center-Supertext-Translation → docs/DEVELOPER.md → Report protocol).
+ * callback ping (PluginHealth-Supertext-Translation → docs/DEVELOPER.md → Report protocol).
  * The protocol is Supertext Plugin Health's (lib/supertext-plugin-health, InstallationReporter);
  * the key check is the Supertext SDK's (Client::checkApiKey()). This class only gives them what
  * Contao knows: the site URL, the Contao and bundle versions, and a place to keep the state.
