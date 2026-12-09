@@ -1,5 +1,7 @@
 # Contao Supertext Translation
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17896/badge)](https://www.bestpractices.dev/projects/17896)
+
 AI translation for [Contao](https://contao.org) 5.7 and 6.0 by [Supertext](https://www.supertext.com). Adds a **Translate with Supertext** action to the site structure: pick a page (or a whole website root) and the languages, and the bundle copies the pages with their articles and content elements into the other language roots and translates the texts. New pages are created unpublished for review; translating again updates them in place.
 
 ![Demo: an editor opens the English page “About us” in Contao, clicks Translate with Supertext, picks German and French and opens the translated German page](docs/images/demo.gif)
@@ -107,3 +109,5 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=contao): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
