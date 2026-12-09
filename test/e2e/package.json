@@ -7,7 +7,7 @@
     "live": "node live.mjs"
   },
   "dependencies": {
-    "mysql2": "^3.15.0",
+    "mysql2": "^3.26.3",
     "playwright": "^1.65.2"
   }
 }
