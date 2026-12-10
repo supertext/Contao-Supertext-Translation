@@ -43,7 +43,7 @@ jobs:
           gh label create feature-request --repo "$REPO" --color a2eeef --description "Idea for the product owner" --force
           gh label create needs-info --repo "$REPO" --color fbca04 --description "Waiting for the sender" --force
 
-      - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
+      - uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1.0.294
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           branch_prefix: claude/support-
