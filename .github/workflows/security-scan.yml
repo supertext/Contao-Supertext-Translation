@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - name: Semgrep
         run: |
-          pipx install semgrep==1.187.0
+          pipx install semgrep==1.189.0
           semgrep scan --metrics=off --error --quiet \
             --config p/default --config p/php --config p/secrets --config p/owasp-top-ten --config p/github-actions --config p/dockerfile \
             --exclude lib --exclude vendor --exclude node_modules --exclude dist --exclude build .
