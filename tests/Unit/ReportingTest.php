@@ -121,7 +121,7 @@ final class ReportingTest extends TestCase
         $report = $this->reports()[0];
         $this->assertSame('installed', $report['event']);
         $this->assertSame('https://www.example.ch', $report['site_url']);
-        $this->assertSame('Contao-Supertext-Translation', $report['plugin']['name']);
+        $this->assertSame('contao-supertext-translation', $report['plugin']['name']);
         $this->assertSame('Contao', $report['system']['name']);
         $this->assertSame('PHP', $report['runtime']['name']);
         $this->assertSame(Supertext::SDK_VERSION, $report['sdk_version'], 'the bundled SDK');
@@ -284,7 +284,7 @@ final class ReportingTest extends TestCase
 
         $ok = $ping(Request::create('/_supertext/ping?challenge=abcdefghijklmnop1234'));
         $this->assertSame(200, $ok->getStatusCode());
-        $this->assertSame('{"ok":true,"plugin":"Contao-Supertext-Translation","challenge":"abcdefghijklmnop1234"}', $ok->getContent());
+        $this->assertSame('{"ok":true,"plugin":"contao-supertext-translation","challenge":"abcdefghijklmnop1234"}', $ok->getContent());
         $this->assertSame('application/json', $ok->headers->get('Content-Type'));
         $this->assertStringContainsString('no-store', (string) $ok->headers->get('Cache-Control'));
 

@@ -38,6 +38,8 @@ class Reporting
 {
     /** The GitHub repository name (the center reads the latest release from it). */
     public const PLUGIN_NAME = 'Contao-Supertext-Translation';
+    /** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+    public const PLUGIN_SLUG = 'contao-supertext-translation';
 
     public const PACKAGE = 'supertext/contao-supertext-translation';
 
@@ -89,7 +91,7 @@ class Reporting
     /** The public ping route's answer. */
     public function ping(mixed $challenge): PingResponse
     {
-        return InstallationReporter::pingResponse(\is_string($challenge) ? $challenge : null, self::PLUGIN_NAME, $this->enabled());
+        return InstallationReporter::pingResponse(\is_string($challenge) ? $challenge : null, self::PLUGIN_SLUG, $this->enabled());
     }
 
     /** The site's base URL as Contao serves this request: scheme, host and base path. */
@@ -129,7 +131,7 @@ class Reporting
         return new InstallationReporter(
             enabled: $this->enabled(),
             siteUrl: self::siteUrl($request),
-            pluginName: self::PLUGIN_NAME,
+            pluginName: self::PLUGIN_SLUG,
             pluginVersion: self::pluginVersion(),
             systemName: 'Contao',
             keyChecker: $this->keyChecker(),

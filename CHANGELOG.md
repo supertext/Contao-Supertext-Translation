@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Changed
+
+- Version reports and the ping answer name the plugin by its slug, `contao-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Contao-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
+
 ### Added
 
 - Tested with PHP 8.6 (the unit tests run on PHP 8.3 to 8.6, the integration tests with Contao 6.0 on PHP 8.4 to 8.6). The demo runs on PHP 8.6.

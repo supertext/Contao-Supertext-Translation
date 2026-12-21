@@ -493,7 +493,7 @@ final class PageTranslatorTest extends TestCase
         $response = self::$kernel->handle(Request::create('/_supertext/ping?challenge=abcdefghijklmnop1234'));
 
         $this->assertSame(200, $response->getStatusCode(), (string) $response->getContent());
-        $this->assertSame('{"ok":true,"plugin":"Contao-Supertext-Translation","challenge":"abcdefghijklmnop1234"}', $response->getContent());
+        $this->assertSame('{"ok":true,"plugin":"contao-supertext-translation","challenge":"abcdefghijklmnop1234"}', $response->getContent());
         $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
         $this->assertSame([], $response->headers->getCookies(), 'no session');
         $this->assertSame(400, self::$kernel->handle(Request::create('/_supertext/ping?challenge=x'))->getStatusCode());
