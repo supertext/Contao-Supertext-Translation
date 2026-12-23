@@ -7,7 +7,7 @@
 # Runtime variables: DATABASE_URL (or MYSQL* / MARIADB* parts), APP_SECRET,
 # SUPERTEXT_API_KEY, SUPERTEXT_ENVIRONMENT, DEMO_ADMIN_*, DEMO_EDITOR_* (see docs/DEVELOPER.md).
 
-FROM php:8.6-apache@sha256:17e914da4f48db2a395f3a9e69206cd311b2d8dfdebc802477a31a69a246ecff
+FROM php:8.6-apache@sha256:2d32fba858407e43fb6693f2c90054dede2f4277c74380910c4482f4091491ac
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libicu-dev libzip-dev libpng-dev libjpeg62-turbo-dev libwebp-dev libfreetype6-dev unzip git mariadb-client \

@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Changed
 
+- Supertext SDK 0.7.0 → 0.8.3 bundled: importing an HTML translation file now accepts a link or image address that is exactly as in the current page (for example a Contao insert tag such as `{{link_url::12}}`); before, such a text could be refused as invalid markup and left out. The SDK's platform API (v2) classes are part of the copy but not used by the bundle.
 - Version reports and the ping answer name the plugin by its slug, `contao-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Contao-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 
 ### Added

@@ -886,14 +886,20 @@ final class TranslationFiles
         /** @var array<string, array<string, true>> $allowed */
         $allowed = [];
         $comments = [];
+        // URL attribute values the source has, taken as they are: the integration's own markup
+        // (CMS placeholders such as Craft's {entry:2@1:url||https://…} included) isn't checked again.
+        $sourceUrls = [];
         foreach (self::tokenize($source) as $t) {
             if ($t['kind'] === 'comment') {
                 $comments[$t['raw']] = true;
             } elseif ($t['kind'] !== 'text') {
                 $names = $allowed[$t['name']] ?? [];
                 if ($t['kind'] === 'start') {
-                    foreach ($t['attrs'] as [$name]) {
+                    foreach ($t['attrs'] as [$name, $value]) {
                         $names[$name] = true;
+                        if ($value !== null && ($name === 'srcset' || \in_array($name, self::URL_ATTRIBUTES, true))) {
+                            $sourceUrls[$name . "\0" . $value] = true;
+                        }
                     }
                 }
                 $allowed[$t['name']] = $names;
@@ -918,10 +924,13 @@ final class TranslationFiles
                         if (!isset($names[$name])) {
                             return null;
                         }
-                        if ($value !== null && \in_array($name, self::URL_ATTRIBUTES, true) && !self::safeUrl($value)) {
+                        if ($value === null || isset($sourceUrls[$name . "\0" . $value])) {
+                            continue;
+                        }
+                        if (\in_array($name, self::URL_ATTRIBUTES, true) && !self::safeUrl($value)) {
                             return null;
                         }
-                        if ($value !== null && $name === 'srcset') {
+                        if ($name === 'srcset') {
                             foreach (explode(',', $value) as $candidate) {
                                 $url = (string) (preg_split('~' . self::WS . '+~', self::trim($candidate)) ?: [''])[0];
                                 if (!self::safeUrl($url)) {
